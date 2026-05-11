@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoHighLevel Master Training Guide — David @ OnePoint Insurance</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy2: #162033;
+    --navy3: #1e2d45;
+    --gold: #c9963a;
+    --gold-light: #e8b560;
+    --cream: #f8f3ec;
+    --text: #dce8f5;
+    --text-dim: #8fa8c4;
+    --green: #3dba7e;
+    --red: #e05c5c;
+    --blue: #4a9eff;
+    --phase1: #3dba7e;
+    --phase2: #4a9eff;
+    --phase3: #c96aff;
+    --phase4: #ff7a4a;
+    --phase5: #e8b560;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* SIDEBAR */
+  #sidebar {
+    width: 280px;
+    min-width: 280px;
+    background: var(--navy2);
+    border-right: 1px solid rgba(201,150,58,0.2);
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+
+  .sidebar-logo {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid rgba(201,150,58,0.15);
+  }
+
+  .sidebar-logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold);
+    line-height: 1.3;
+  }
+
+  .sidebar-logo p {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .phase-group { margin: 8px 0; }
+
+  .phase-label {
+    padding: 10px 20px 6px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--text-dim);
+  }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-dim);
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+  }
+
+  .sidebar-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+
+  .sidebar-item.active {
+    background: rgba(201,150,58,0.08);
+    color: var(--gold-light);
+    border-left-color: var(--gold);
+  }
+
+  .sidebar-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    background: rgba(255,255,255,0.06);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .active .sidebar-num { background: var(--gold); color: var(--navy); }
+
+  /* MAIN */
+  #main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px 52px;
+    max-width: 940px;
+  }
+
+  /* HERO */
+  .hero {
+    margin-bottom: 52px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,150,58,0.12);
+    border: 1px solid rgba(201,150,58,0.3);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .hero h2 span { color: var(--gold); }
+
+  .hero p {
+    color: var(--text-dim);
+    max-width: 640px;
+    font-size: 16px;
+  }
+
+  .phase-pills {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  /* SECTION */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .section-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .section-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  .section-header .meta {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--navy2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+
+  .card h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--cream);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card p { color: var(--text-dim); margin-bottom: 10px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .card ul, .card ol {
+    color: var(--text-dim);
+    padding-left: 20px;
+    margin-top: 8px;
+  }
+
+  .card ul li, .card ol li { margin-bottom: 6px; }
+  .card ul li strong, .card ol li strong { color: var(--text); }
+
+  /* STEP BOX */
+  .steps {
+    counter-reset: steps;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .step {
+    display: flex;
+    gap: 16px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    padding: 16px 18px;
+    counter-increment: steps;
+  }
+
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(201,150,58,0.15);
+    border: 1px solid rgba(201,150,58,0.3);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-content strong { color: var(--text); font-weight: 600; }
+  .step-content span { color: var(--text-dim); font-size: 13px; display: block; margin-top: 3px; }
+
+  /* CODE */
+  .code-block {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--gold-light);
+    margin: 12px 0;
+    white-space: pre-wrap;
+    line-height: 1.8;
+  }
+
+  /* CALLOUT */
+  .callout {
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    display: flex;
+    gap: 12px;
+  }
+
+  .callout.green { background: rgba(61,186,126,0.08); border-left: 3px solid var(--green); }
+  .callout.blue { background: rgba(74,158,255,0.08); border-left: 3px solid var(--blue); }
+  .callout.gold { background: rgba(201,150,58,0.08); border-left: 3px solid var(--gold); }
+  .callout.red { background: rgba(224,92,92,0.08); border-left: 3px solid var(--red); }
+
+  .callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .callout-text { color: var(--text-dim); font-size: 14px; }
+  .callout-text strong { color: var(--text); }
+
+  /* GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-left: 8px;
+  }
+
+  .badge.green { background: rgba(61,186,126,0.15); color: var(--green); }
+  .badge.gold { background: rgba(201,150,58,0.15); color: var(--gold); }
+  .badge.blue { background: rgba(74,158,255,0.15); color: var(--blue); }
+  .badge.onepoint { background: rgba(201,150,58,0.2); color: var(--gold-light); border: 1px solid rgba(201,150,58,0.3); }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 14px;
+  }
+
+  th {
+    text-align: left;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.04);
+    color: var(--text-dim);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text-dim);
+  }
+
+  td strong { color: var(--text); }
+
+  tr:last-child td { border-bottom: none; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: rgba(255,255,255,0.05); margin: 28px 0; }
+
+  /* PHASE COLOR CLASSES */
+  .p1 { color: var(--phase1); }
+  .p2 { color: var(--phase2); }
+  .p3 { color: var(--phase3); }
+  .p4 { color: var(--phase4); }
+  .p5 { color: var(--phase5); }
+
+  .bg1 { background: rgba(61,186,126,0.08); }
+  .bg2 { background: rgba(74,158,255,0.08); }
+  .bg3 { background: rgba(201,106,255,0.08); }
+  .bg4 { background: rgba(255,122,74,0.08); }
+  .bg5 { background: rgba(232,181,96,0.08); }
+
+  /* DELIVERABLE */
+  .deliverable {
+    background: rgba(61,186,126,0.06);
+    border: 1px solid rgba(61,186,126,0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .deliverable .icon { font-size: 22px; }
+  .deliverable strong { color: var(--green); font-size: 15px; }
+  .deliverable p { color: var(--text-dim); font-size: 13px; margin-top: 2px; }
+
+  /* PROGRESS */
+  .progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    margin-top: 12px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { padding: 24px 20px; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <h1>GHL Master Guide</h1>
+    <p>OnePoint Insurance Agency</p>
+  </div>
+
+  <div class="phase-group">
+    <div class="phase-label" style="color:var(--gold)">▶ Overview</div>
+    <div class="sidebar-item active" onclick="show('home',this)">
+      <span class="sidebar-num">✦</span> Start Here
+    </div>
+  </div>
+
+  <div class="phase-group">
+    <div class="phase-label" style="color:var(--phase1)">Phase 1 — Foundation</div>
+    <div class="sidebar-item" onclick="show('m1',this)"><span class="sidebar-num">1</span> Platform Overview</div>
+    <div class="sidebar-item" onclick="show('m2',this)"><span class="sidebar-num">2</span> CRM Fundamentals</div>
+    <div class="sidebar-item" onclick="show('m3',this)"><span class="sidebar-num">3</span> Conversations System</div>
+    <div class="sidebar-item" onclick="show('m4',this)"><span class="sidebar-num">4</span> Calendars & Booking</div>
+  </div>
+
+  <div class="phase-group">
+    <div class="phase-label" style="color:var(--phase2)">Phase 2 — Automation</div>
+    <div class="sidebar-item" onclick="show('m5',this)"><span class="sidebar-num">5</span> Workflows ⚡</div>
+    <div class="sidebar-item" onclick="show('m6',this)"><span class="sidebar-num">6</span> Forms & Surveys</div>
+    <div class="sidebar-item" onclick="show('m7',this)"><span class="sidebar-num">7</span> Funnels & Websites</div>
+  </div>
+
+  <div class="phase-group">
+    <div class="phase-label" style="color:var(--phase3)">Phase 3 — SaaS</div>
+    <div class="sidebar-item" onclick="show('m8',this)"><span class="sidebar-num">8</span> SaaS Mode</div>
+    <div class="sidebar-item" onclick="show('m9',this)"><span class="sidebar-num">9</span> Snapshots</div>
+    <div class="sidebar-item" onclick="show('m10',this)"><span class="sidebar-num">10</span> Reputation Mgmt</div>
+    <div class="sidebar-item" onclick="show('m11',this)"><span class="sidebar-num">11</span> Memberships</div>
+  </div>
+
+  <div class="phase-group">
+    <div class="phase-label" style="color:var(--phase4)">Phase 4 — AI</div>
+    <div class="sidebar-item" onclick="show('m12',this)"><span class="sidebar-num">12</span> AI Tools 🤖</div>
+    <div class="sidebar-item" onclick="show('m13',this)"><span class="sidebar-num">13</span> Twilio Integration</div>
+    <div class="sidebar-item" onclick="show('m14',this)"><span class="sidebar-num">14</span> Email Infrastructure</div>
+    <div class="sidebar-item" onclick="show('m15',this)"><span class="sidebar-num">15</span> Zapier & API</div>
+  </div>
+
+  <div class="phase-group">
+    <div class="phase-label" style="color:var(--phase5)">Phase 5 — Expert</div>
+    <div class="sidebar-item" onclick="show('m16',this)"><span class="sidebar-num">16</span> Reporting & Analytics</div>
+    <div class="sidebar-item" onclick="show('m17',this)"><span class="sidebar-num">17</span> Insurance CRM Ops</div>
+    <div class="sidebar-item" onclick="show('m18',this)"><span class="sidebar-num">18</span> White Label Ops</div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main id="main">
+
+  <!-- HOME -->
+  <div id="home" class="section active">
+    <div class="hero">
+      <div class="hero-badge">📋 18 Modules · 5 Phases · OnePoint Insurance Focus</div>
+      <h2>Your GHL <span>Master</span><br>Training Roadmap</h2>
+      <p>Everything you need to go from zero to expert on GoHighLevel — with real, practical instructions and OnePoint Insurance-specific examples built in throughout.</p>
+      <div class="phase-pills">
+        <span class="pill" style="background:rgba(61,186,126,0.12);color:var(--phase1)">Phase 1: Foundation</span>
+        <span class="pill" style="background:rgba(74,158,255,0.12);color:var(--phase2)">Phase 2: Automation</span>
+        <span class="pill" style="background:rgba(201,106,255,0.12);color:var(--phase3)">Phase 3: SaaS</span>
+        <span class="pill" style="background:rgba(255,122,74,0.12);color:var(--phase4)">Phase 4: AI</span>
+        <span class="pill" style="background:rgba(232,181,96,0.12);color:var(--phase5)">Phase 5: Expert</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="border-color:rgba(61,186,126,0.2)">
+        <h4>🎯 Start Here First</h4>
+        <p>Begin with Module 1 (Platform Overview) and Module 2 (CRM Fundamentals). These build the mental model you need for everything else.</p>
+      </div>
+      <div class="card" style="border-color:rgba(74,158,255,0.2)">
+        <h4>⚡ Highest Priority</h4>
+        <p>Module 5 (Workflows) is the engine of GHL. Every other module feeds into workflows. Learn it deeply — it's where the magic happens.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>📅 12-Week Learning Schedule</h4>
+      <table>
+        <thead><tr><th>Weeks</th><th>Focus Area</th><th>Modules</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1–2</strong></td><td>Foundation</td><td>1, 2, 3, 4</td></tr>
+          <tr><td><strong>3–4</strong></td><td>Automation</td><td>5, 6</td></tr>
+          <tr><td><strong>5–6</strong></td><td>Funnels & Websites</td><td>7</td></tr>
+          <tr><td><strong>7–8</strong></td><td>SaaS + AI</td><td>8, 9, 11, 12</td></tr>
+          <tr><td><strong>9–12</strong></td><td>Expert Implementation</td><td>10, 13–18</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout gold">
+      <div class="callout-icon">💡</div>
+      <div class="callout-text"><strong>How to use this guide:</strong> Click any module in the left sidebar to open the full lesson. Each lesson has What It Is, How It Works, Step-by-Step Instructions, and OnePoint Insurance examples. Work through them in order.</div>
+    </div>
+  </div>
+
+  <!-- MODULE 1 -->
+  <div id="m1" class="section">
+    <div class="section-header">
+      <div class="section-icon bg1" style="color:var(--phase1)">🏗️</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase1);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 1 · Module 1</div>
+        <h3>Platform Overview</h3>
+        <div class="meta">GoHighLevel architecture · Agency/Sub-accounts · SaaS Mode · Navigation</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🌐 What Is GoHighLevel?</h4>
+      <p>GoHighLevel (GHL) is an all-in-one sales and marketing platform built for agencies and businesses. It replaces a dozen tools in one subscription: CRM, email marketing, SMS automation, appointment booking, funnel building, reputation management, and AI assistants.</p>
+      <p>Think of it as the operating system for your agency. Everything — leads, conversations, pipelines, automations, calendars — lives in one place.</p>
+      <div class="callout green">
+        <div class="callout-icon">✅</div>
+        <div class="callout-text"><strong>For OnePoint:</strong> GHL replaces separate tools for lead tracking, email blasts, appointment scheduling, and follow-up sequences — all under one login.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🏢 The Account Structure</h4>
+      <p>GHL has two distinct levels. Understanding this is foundational:</p>
+      <table>
+        <thead><tr><th>Level</th><th>What It Is</th><th>Who Manages It</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Agency Account</strong></td><td>Your master account. Controls billing, white-label settings, all sub-accounts.</td><td>You (the agency owner)</td></tr>
+          <tr><td><strong>Sub-Accounts</strong></td><td>Separate workspaces — one per client or business unit. Contains all CRM, pipelines, automations.</td><td>Client or your team</td></tr>
+        </tbody>
+      </table>
+      <div class="callout blue">
+        <div class="callout-icon">📌</div>
+        <div class="callout-text"><strong>OnePoint Example:</strong> The Agency Account is OnePoint at the top. Sub-accounts would be: Auto Insurance Dept, Health Insurance Dept, Life Insurance Dept, Commercial Dept — each with their own CRM, workflows, and pipelines.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>💳 Plans Breakdown</h4>
+      <table>
+        <thead><tr><th>Plan</th><th>Price</th><th>Sub-accounts</th><th>Key Feature</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Starter</strong></td><td>$97/mo</td><td>3 max</td><td>Core CRM + automations</td></tr>
+          <tr><td><strong>Unlimited</strong></td><td>$297/mo</td><td>Unlimited</td><td>White-label branding starts here</td></tr>
+          <tr><td><strong>Pro (SaaS)</strong></td><td>$497/mo</td><td>Unlimited</td><td>Full SaaS mode, rebilling, API access</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h4>🎨 SaaS Mode — What It Means</h4>
+      <p>SaaS Mode (available on Pro plan) lets you <strong>resell GHL as your own software product</strong> under your brand name. Your clients log into something branded "OnePoint CRM" or "OnePoint Hub" — they never see the GoHighLevel name.</p>
+      <ul>
+        <li><strong>Custom domain</strong> — clients access via yourcompany.com/login</li>
+        <li><strong>Your logo and colors</strong> — fully white-labeled interface</li>
+        <li><strong>Rebilling</strong> — charge clients for SMS/email usage at your markup</li>
+        <li><strong>Automated billing</strong> — Stripe integration handles monthly subscriptions</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>🧭 Navigation: Agency View vs Client View</h4>
+      <p>When you log into GHL you start in <strong>Agency View</strong>. This shows all sub-accounts, billing settings, SaaS configurator, and agency-level reports.</p>
+      <p>When you click into a sub-account, you enter <strong>Client/Sub-account View</strong>. This is where CRM, pipelines, conversations, and automations live.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Agency View Entry</strong><span>Log in → Land on Agency Dashboard → See all sub-accounts listed</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Enter a Sub-account</strong><span>Click any sub-account tile → Switch to full CRM view</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Switch Back</strong><span>Top-left logo/account switcher → Returns to Agency View</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🔑 User Roles & Permissions</h4>
+      <table>
+        <thead><tr><th>Role</th><th>Access Level</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Agency Admin</strong></td><td>Full access to all sub-accounts, billing, SaaS settings</td></tr>
+          <tr><td><strong>Account User</strong></td><td>Access to specific sub-accounts only — no billing visibility</td></tr>
+          <tr><td><strong>Sub-account Admin</strong></td><td>Full access within one sub-account</td></tr>
+          <tr><td><strong>Sub-account User</strong></td><td>Limited access within one sub-account (no settings/billing)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 1 Deliverable</strong>
+        <p>You can explain GHL structure, navigate between Agency View and Client View, understand SaaS Mode, and know which plan unlocks what feature.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 2 -->
+  <div id="m2" class="section">
+    <div class="section-header">
+      <div class="section-icon bg1" style="color:var(--phase1)">👥</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase1);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 1 · Module 2</div>
+        <h3>CRM Fundamentals</h3>
+        <div class="meta">Contacts · Opportunities · Pipelines · Tags · Smart Lists · Tasks</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🗂️ Contacts vs Opportunities — Key Difference</h4>
+      <p>This is the most important distinction in the CRM:</p>
+      <ul>
+        <li><strong>Contact</strong> — A person or business in your database. They might never buy. They're just someone you know about.</li>
+        <li><strong>Opportunity</strong> — An active sales engagement. One contact can have multiple opportunities (e.g., one for Auto, one for Life insurance).</li>
+      </ul>
+      <div class="callout gold">
+        <div class="callout-icon">💡</div>
+        <div class="callout-text"><strong>Rule of thumb:</strong> If you're actively trying to sell them something, it's an Opportunity. If they're just in your database for now, they're a Contact.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🏗️ Building Pipelines — Step by Step</h4>
+      <p>A Pipeline is a visual board of stages showing where each lead is in your sales process.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to Opportunities → Pipelines</strong><span>Left sidebar → Opportunities → click "Pipelines" tab at top</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Click "+ New Pipeline"</strong><span>Give it a name (e.g., "Auto Insurance Pipeline")</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Add Stages</strong><span>Click "+ Add Stage" — name each step in your sales process</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Set Rotten Duration</strong><span>How many days until a lead is flagged as stale in that stage</span></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Save & Activate</strong><span>Click Save. Now add opportunities manually or via automation.</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🏢 OnePoint Insurance — 4 Recommended Pipelines</h4>
+      <div class="grid-2">
+        <div style="background:rgba(255,255,255,0.03);border-radius:12px;padding:16px">
+          <div style="color:var(--gold);font-weight:600;margin-bottom:10px">🚗 Auto Pipeline</div>
+          <ol style="padding-left:18px;color:var(--text-dim);font-size:13px">
+            <li>New Lead</li>
+            <li>Quote Requested</li>
+            <li>Quote Sent</li>
+            <li>Follow-Up</li>
+            <li>App Submitted</li>
+            <li>Bound / Won</li>
+            <li>Lost</li>
+          </ol>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border-radius:12px;padding:16px">
+          <div style="color:var(--blue);font-weight:600;margin-bottom:10px">❤️ Health Pipeline</div>
+          <ol style="padding-left:18px;color:var(--text-dim);font-size:13px">
+            <li>Lead Intake</li>
+            <li>Consultation Scheduled</li>
+            <li>Needs Analysis</li>
+            <li>Plan Presented</li>
+            <li>Enrollment Started</li>
+            <li>Enrolled / Won</li>
+            <li>Lost</li>
+          </ol>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border-radius:12px;padding:16px">
+          <div style="color:var(--green);font-weight:600;margin-bottom:10px">🛡️ Life Pipeline</div>
+          <ol style="padding-left:18px;color:var(--text-dim);font-size:13px">
+            <li>New Inquiry</li>
+            <li>Fact-Find Call</li>
+            <li>Quote Ready</li>
+            <li>Application In Progress</li>
+            <li>Underwriting</li>
+            <li>Policy Issued / Won</li>
+            <li>Lost / Not Qualified</li>
+          </ol>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border-radius:12px;padding:16px">
+          <div style="color:var(--phase4);font-weight:600;margin-bottom:10px">🏢 Commercial Pipeline</div>
+          <ol style="padding-left:18px;color:var(--text-dim);font-size:13px">
+            <li>Lead Captured</li>
+            <li>Risk Assessment</li>
+            <li>Markets Shopped</li>
+            <li>Proposal Sent</li>
+            <li>Negotiation</li>
+            <li>Bound / Won</li>
+            <li>Lost</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🏷️ Tags — The CRM's Memory</h4>
+      <p>Tags are labels you apply to contacts to describe who they are, what they need, or where they came from. Tags power automation — workflows can trigger based on tags being added or removed.</p>
+      <div class="code-block">Recommended OnePoint Tags:
+─────────────────────────────
+source: facebook-ad | google-ad | referral | walk-in | website
+product: auto | health | life | commercial | renters
+status: hot-lead | warm | cold | dnc | existing-client
+action: follow-up-needed | renewal-due | doc-pending | cross-sell</div>
+    </div>
+
+    <div class="card">
+      <h4>📋 Smart Lists — Dynamic Contact Filters</h4>
+      <p>A Smart List is a saved filter that auto-updates. Unlike a static list, it always shows current contacts matching your criteria.</p>
+      <ul>
+        <li><strong>Example:</strong> Smart List = "Renewal Due in 30 Days" — auto-shows all contacts tagged renewal-due with policy date in range</li>
+        <li><strong>Example:</strong> "Hot Leads - Auto" — contacts tagged hot-lead AND auto with no opportunity past Quote Sent</li>
+        <li>Create from: Contacts → Filters → Save as Smart List</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>📝 Tasks & Notes — Daily Operations</h4>
+      <ul>
+        <li><strong>Tasks</strong> — Action items assigned to a user with a due date. Appear in the user's task dashboard. Use for: "Call back John at 2pm" or "Send policy documents by Friday".</li>
+        <li><strong>Notes</strong> — Freeform log entries on a contact record. Use for: call summaries, objections, spouse's name, preferred communication style.</li>
+        <li>Both live inside the contact/opportunity record. Access from the contact's Activity tab.</li>
+      </ul>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 2 Deliverable</strong>
+        <p>All 4 OnePoint pipelines built with correct stages, a tag taxonomy created, and at least one Smart List saved per insurance line.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 3 -->
+  <div id="m3" class="section">
+    <div class="section-header">
+      <div class="section-icon bg1" style="color:var(--phase1)">💬</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase1);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 1 · Module 3</div>
+        <h3>Conversations System</h3>
+        <div class="meta">Unified Inbox · SMS · Email · Calls · Assignments</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>📥 The Unified Inbox</h4>
+      <p>GHL consolidates ALL communication channels into one inbox. No more switching between Gmail, a texting app, and a phone system.</p>
+      <ul>
+        <li><strong>Channels in one view:</strong> SMS, Email, Facebook Messenger, Instagram DM, WhatsApp, Live Chat, GMB (Google Business Profile)</li>
+        <li>Every message from a contact threads together regardless of channel</li>
+        <li>You can reply via any channel from the same conversation window</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>📱 SMS Best Practices</h4>
+      <ul>
+        <li>Keep messages under 160 characters when possible (avoids splitting into multiple segments)</li>
+        <li>Always include the agent's name: "Hi John, this is Maria from OnePoint Insurance..."</li>
+        <li>Add opt-out language for compliance: "Reply STOP to unsubscribe"</li>
+        <li>Use <strong>Custom Values</strong> (merge tags) to personalize: <code style="background:rgba(0,0,0,0.3);padding:2px 6px;border-radius:4px;font-family:'DM Mono',monospace;font-size:12px">{{contact.first_name}}</code></li>
+        <li>Texting hours: 8am–8pm local time to stay compliant</li>
+      </ul>
+      <div class="callout green">
+        <div class="callout-icon">✅</div>
+        <div class="callout-text"><strong>OnePoint SMS template example:</strong> "Hi {{contact.first_name}}, your auto insurance quote is ready! Click here to review: [link]. Questions? Reply here or call us. — OnePoint Insurance"</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>✉️ Email Templates</h4>
+      <p>Store reusable email templates so agents aren't rewriting the same emails daily.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to Marketing → Emails → Templates</strong><span>Or access via Conversations when composing a new email</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Create Template</strong><span>Name it, add subject line, write body using drag-and-drop builder</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Insert Custom Values</strong><span>Use {{contact.first_name}}, {{user.name}}, {{appointment.date}} etc.</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Use in Conversations</strong><span>When emailing a contact, click Templates icon → select → send or edit</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>📞 Calls in GHL</h4>
+      <ul>
+        <li>Requires Twilio integration (covered in Module 13) for outbound calls</li>
+        <li>Calls are logged automatically to the contact's conversation timeline</li>
+        <li><strong>Call recording</strong> — enable in sub-account settings for compliance/training</li>
+        <li><strong>Missed call text-back</strong> — GHL automatically texts anyone who calls and gets no answer (this alone closes deals)</li>
+        <li>Call outcome (answered, voicemail, no answer) can trigger different workflows</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>👤 Assigning Conversations</h4>
+      <p>Conversations can be assigned to specific agents. This routes incoming messages to the right person and helps with accountability.</p>
+      <ul>
+        <li>Manual: Open conversation → Assigned User → select agent</li>
+        <li>Automatic: Via workflow — "Assign to User" action based on source, tag, or round-robin</li>
+        <li>Unassigned conversations show in a shared inbox view for team triage</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>🗒️ Internal Notes vs Client-Facing Messages</h4>
+      <p>In the conversations panel, you can add <strong>internal notes</strong> (visible only to your team) that won't be sent to the client. Use these for:</p>
+      <ul>
+        <li>"Do not call before 10am"</li>
+        <li>"Spouse makes the final decision"</li>
+        <li>"Quoted $145/mo — needs to come down to $130 to close"</li>
+      </ul>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 3 Deliverable</strong>
+        <p>Working communication flow — SMS template, email template, missed call text-back enabled, and test conversation sent/received successfully.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 4 -->
+  <div id="m4" class="section">
+    <div class="section-header">
+      <div class="section-icon bg1" style="color:var(--phase1)">📅</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase1);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 1 · Module 4</div>
+        <h3>Calendars & Booking</h3>
+        <div class="meta">Appointment Types · Availability · Round Robin · Confirmation Flows</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>📅 Calendar Types in GHL</h4>
+      <table>
+        <thead><tr><th>Type</th><th>Best For</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Simple Calendar</strong></td><td>Single agent booking. One person's availability.</td></tr>
+          <tr><td><strong>Round Robin</strong></td><td>Team booking. Distributes appointments evenly among available agents.</td></tr>
+          <tr><td><strong>Class/Event</strong></td><td>Multiple people booking the same slot (webinars, group meetings).</td></tr>
+          <tr><td><strong>Service Calendar</strong></td><td>Service-based businesses. Assigns specific staff based on service type.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h4>⚙️ Setting Up a Booking Calendar</h4>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to Calendars → Settings</strong><span>Click "+ New Calendar"</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Set Availability</strong><span>Days of week, start/end hours, timezone. Add buffer time between appointments.</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Configure Appointment Duration</strong><span>30min for quick quotes, 60min for health consultations</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Set Minimum Notice</strong><span>How far in advance someone must book (e.g., 2 hours minimum)</span></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Add Confirmation Email/SMS</strong><span>Under "Notifications" — set auto-confirmation messages at booking</span></div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Add Reminder Sequences</strong><span>24-hour email + 2-hour SMS before appointment. Significantly reduces no-shows.</span></div></div>
+        <div class="step"><div class="step-num">7</div><div class="step-content"><strong>Connect to Google/Outlook</strong><span>Sync so existing events block the GHL calendar automatically</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🏢 OnePoint Insurance Calendar Setup</h4>
+      <ul>
+        <li><strong>Auto Quote Call</strong> — 20 min, Simple or Round Robin, available M–F 9am–6pm</li>
+        <li><strong>Health Consultation</strong> — 45 min, with pre-qualifying form questions embedded</li>
+        <li><strong>Life Insurance Review</strong> — 60 min, with intake form collecting beneficiary info</li>
+        <li><strong>Commercial Risk Assessment</strong> — 60 min, assigned to senior commercial agents</li>
+        <li><strong>Renewal Review</strong> — 30 min, triggered automatically 60 days before policy expiry</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>📋 Pre-Appointment Forms</h4>
+      <p>Add a form to your calendar widget that contacts fill out BEFORE they can confirm the booking. This qualifies leads automatically.</p>
+      <div class="callout blue">
+        <div class="callout-icon">💡</div>
+        <div class="callout-text"><strong>OnePoint Health Calendar Form Questions:</strong> Current insurer? Monthly budget? Number in household? Any pre-existing conditions? Current medications? — These answers feed into the contact record and are visible to the agent before the call.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🔄 Reschedule & No-Show Flows</h4>
+      <ul>
+        <li>Confirmation email includes a reschedule link — GHL handles slot changes automatically</li>
+        <li>If no-show: trigger a workflow → wait 30 min → send SMS "We missed you! Want to reschedule?"</li>
+        <li>Cancellation trigger → move opportunity back to previous pipeline stage → assign task to agent</li>
+      </ul>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 4 Deliverable</strong>
+        <p>At least 3 OnePoint booking calendars created with confirmation emails, reminder sequences, and a reschedule flow in place.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 5 -->
+  <div id="m5" class="section">
+    <div class="section-header">
+      <div class="section-icon bg2" style="color:var(--phase2)">⚡</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase2);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 2 · Module 5 — MOST IMPORTANT</div>
+        <h3>Workflows</h3>
+        <div class="meta">Triggers · Actions · Conditions · If/Else · Wait Steps · 10 Real Automations</div>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <div class="callout-icon">⭐</div>
+      <div class="callout-text"><strong>Why Workflows are #1:</strong> Workflows are GHL's automation engine. Every other feature — pipelines, calendars, forms, AI — plugs into workflows. Master this and everything else makes sense.</div>
+    </div>
+
+    <div class="card">
+      <h4>🧠 How Workflows Work</h4>
+      <p>Every workflow has the same basic structure:</p>
+      <div class="code-block">TRIGGER (what starts it)
+   ↓
+FILTER (optional — narrow down who qualifies)
+   ↓
+ACTION 1 (what happens first)
+   ↓
+WAIT (optional pause)
+   ↓
+IF/ELSE CONDITION (optional branch)
+   ├── Yes → ACTION 2a
+   └── No  → ACTION 2b</div>
+      <p>You build workflows visually in Automation → Workflows → + Create Workflow.</p>
+    </div>
+
+    <div class="card">
+      <h4>🎯 Common Triggers</h4>
+      <table>
+        <thead><tr><th>Trigger</th><th>When It Fires</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Form Submitted</strong></td><td>Someone fills out your lead capture form</td></tr>
+          <tr><td><strong>Appointment Booked</strong></td><td>Someone books on any calendar</td></tr>
+          <tr><td><strong>Appointment No-Show</strong></td><td>Appointment time passed, status = no show</td></tr>
+          <tr><td><strong>Tag Added</strong></td><td>A specific tag is applied to a contact</td></tr>
+          <tr><td><strong>Pipeline Stage Changed</strong></td><td>Opportunity moves to a new stage</td></tr>
+          <tr><td><strong>Inbound Call</strong></td><td>Contact calls your GHL number</td></tr>
+          <tr><td><strong>Missed Call</strong></td><td>No one answered the inbound call</td></tr>
+          <tr><td><strong>Contact Created</strong></td><td>New contact added to CRM</td></tr>
+          <tr><td><strong>Payment Received</strong></td><td>Invoice paid via GHL payments</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h4>🔧 Common Actions</h4>
+      <ul>
+        <li><strong>Send SMS</strong> — Instant text to the contact</li>
+        <li><strong>Send Email</strong> — Select from templates or write inline</li>
+        <li><strong>Create/Update Opportunity</strong> — Move them into a pipeline stage</li>
+        <li><strong>Add/Remove Tag</strong> — Update their profile labels</li>
+        <li><strong>Create Task</strong> — Assign a to-do to an agent with due date</li>
+        <li><strong>Assign to User</strong> — Route to specific agent or round-robin</li>
+        <li><strong>Wait Step</strong> — Pause before next action (hours, days, or until condition met)</li>
+        <li><strong>If/Else Branch</strong> — Split the path based on contact data or behavior</li>
+        <li><strong>Send Internal Notification</strong> — Email or SMS alert to your team</li>
+        <li><strong>Update Contact Field</strong> — Write data into custom fields</li>
+        <li><strong>Remove from Workflow</strong> — Exit a contact from another running workflow</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>🏢 OnePoint — 10 Must-Build Workflows</h4>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>New Lead Intake</strong><span>Trigger: Form Submitted → Send confirmation SMS → Create opportunity (New Lead stage) → Assign to agent → Create task "Call within 15 min"</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Quote Follow-Up Sequence</strong><span>Trigger: Stage → Quote Sent → Wait 24hrs → SMS "Did you get a chance to review?" → Wait 48hrs → Email follow-up → Wait 3 days → Task: "Call to close"</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Missed Call Text-Back</strong><span>Trigger: Missed Call → Immediately SMS "Hi! You called OnePoint Insurance. How can we help? Reply here or call us back at [number]"</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Appointment Confirmation</strong><span>Trigger: Appointment Booked → Immediately send confirmation email + SMS → 24hr reminder email → 2hr reminder SMS</span></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Appointment No-Show Recovery</strong><span>Trigger: Appointment No-Show → Wait 30 min → SMS "We missed you! Want to reschedule? [link]" → Move opp back to Consultation Scheduled stage</span></div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Renewal Reminder Campaign</strong><span>Trigger: Tag Added (renewal-due) → Day 1: Email "Your policy renews in 60 days" → Day 30: SMS → Day 50: Email with review offer → Day 58: Task for agent call</span></div></div>
+        <div class="step"><div class="step-num">7</div><div class="step-content"><strong>Document Request</strong><span>Trigger: Stage → App Submitted → Send email with document checklist → Wait 3 days → If no upload: SMS reminder → Wait 5 more days → Task: escalate to agent</span></div></div>
+        <div class="step"><div class="step-num">8</div><div class="step-content"><strong>Cross-Sell Campaign</strong><span>Trigger: Tag Added (cross-sell-auto) → Wait 7 days after policy bind → Email "Did you know we also offer Life insurance?" → 3-touch sequence over 30 days</span></div></div>
+        <div class="step"><div class="step-num">9</div><div class="step-content"><strong>Payment Reminder</strong><span>Trigger: Custom date field (payment due) → 5 days before: Email reminder → 1 day before: SMS → Day of: Internal task notification</span></div></div>
+        <div class="step"><div class="step-num">10</div><div class="step-content"><strong>Lead Nurture (Cold)</strong><span>Trigger: Tag Added (cold) → 30-day monthly email nurture with value content → On any reply: remove from sequence → Create task to call</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>💡 Pro Tips for Building Workflows</h4>
+      <ul>
+        <li><strong>One workflow = one purpose.</strong> Don't build one monster workflow. Build modular ones (intake, reminders, nurture separately).</li>
+        <li><strong>Always add stop conditions.</strong> If someone replies, books, or pays — remove them from follow-up sequences immediately.</li>
+        <li><strong>Test with a real contact first.</strong> Create a test contact and manually trigger the workflow before going live.</li>
+        <li><strong>Use "If/Else" for intent detection.</strong> If contact.email exists → email route. Else → SMS only route.</li>
+        <li><strong>Publish = live.</strong> A draft workflow does nothing. You must publish it.</li>
+      </ul>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 5 Deliverable</strong>
+        <p>10 working, published OnePoint automations covering lead intake, quote follow-up, missed calls, renewals, and cross-selling.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 6 -->
+  <div id="m6" class="section">
+    <div class="section-header">
+      <div class="section-icon bg2" style="color:var(--phase2)">📝</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase2);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 2 · Module 6</div>
+        <h3>Forms & Surveys</h3>
+        <div class="meta">Form Builder · Custom Fields · Conditional Logic · Intake Systems</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>📋 Forms vs Surveys — What's the Difference?</h4>
+      <ul>
+        <li><strong>Forms</strong> — Lead capture and data collection. Results go directly to a contact record. Fast and simple. Best for: quote requests, contact forms, intake forms.</li>
+        <li><strong>Surveys</strong> — Multi-page, step-by-step experience. Better for onboarding, qualifying, or customer feedback. Supports conditional branching (if they answer X, show question Y).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>🔧 Building a Form — Step by Step</h4>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to Sites → Forms → Builder</strong><span>Or Marketing → Forms depending on your GHL version</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Drag in standard fields</strong><span>First Name, Last Name, Email, Phone — these map directly to contact fields</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Add Custom Fields</strong><span>Click + Custom Field → type (text, dropdown, date, checkbox, file upload)</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Set Required Fields</strong><span>Make essential fields required so no incomplete submissions</span></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Add Thank You / Redirect</strong><span>After submit: show thank you message OR redirect to a URL (calendar, next step)</span></div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Connect to Workflow</strong><span>In Workflows: use "Form Submitted" trigger and select this form</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🏢 OnePoint — 3 Key Forms to Build</h4>
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0">
+          <h4>🚗 Auto Quote Form</h4>
+          <ul style="font-size:13px">
+            <li>Name, Email, Phone</li>
+            <li>Current carrier</li>
+            <li>Vehicle Year/Make/Model</li>
+            <li>Number of drivers</li>
+            <li>Any recent violations?</li>
+            <li>Desired start date</li>
+            <li>Best time to contact</li>
+          </ul>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <h4>❤️ Health Intake Form</h4>
+          <ul style="font-size:13px">
+            <li>Name, DOB, Email, Phone</li>
+            <li>Household size</li>
+            <li>Estimated annual income</li>
+            <li>Current coverage?</li>
+            <li>Pre-existing conditions (checkbox)</li>
+            <li>Preferred plan type (HMO/PPO)</li>
+            <li>Monthly budget</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px;margin-bottom:0">
+        <h4>🏢 Commercial Insurance Intake Survey</h4>
+        <ul style="font-size:13px">
+          <li>Business name, address, years in operation</li>
+          <li>Industry/SIC code</li>
+          <li>Annual revenue, # of employees</li>
+          <li>Types of coverage needed (GL, BOP, Workers Comp, E&amp;O — multi-select)</li>
+          <li>Current insurer and expiry date</li>
+          <li>Any claims in last 3 years?</li>
+          <li>Upload: current dec page (file upload field)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>⚡ Conditional Logic in Surveys</h4>
+      <p>Show or hide questions based on previous answers. This creates a smarter, shorter experience.</p>
+      <div class="callout blue">
+        <div class="callout-icon">💡</div>
+        <div class="callout-text"><strong>Example:</strong> Question 3 = "Do you have employees?" → If YES: show questions about Workers Comp. If NO: skip those questions and jump to next relevant section.</div>
+      </div>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 6 Deliverable</strong>
+        <p>Auto quote form, health intake form, and commercial survey all built, connected to workflows, and tested end-to-end.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 7 -->
+  <div id="m7" class="section">
+    <div class="section-header">
+      <div class="section-icon bg2" style="color:var(--phase2)">🌐</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase2);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 2 · Module 7</div>
+        <h3>Funnels & Websites</h3>
+        <div class="meta">Funnel Builder · Landing Pages · Domains · Lead Capture</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🔄 Funnel vs Website — The Difference</h4>
+      <ul>
+        <li><strong>Funnel</strong> — Linear, focused. One goal per page. No navigation menu. Designed to convert visitors to leads. (Landing page → Form → Thank you page)</li>
+        <li><strong>Website</strong> — Full multi-page site with navigation. Informational + lead capture. Used as your main company site.</li>
+      </ul>
+      <div class="callout gold">
+        <div class="callout-icon">💡</div>
+        <div class="callout-text"><strong>For OnePoint:</strong> Run paid ads → Send traffic to a Funnel (not your website). Funnels convert better because there's no distraction — just the offer and the form.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🏗️ Building a Funnel</h4>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Sites → Funnels → + New Funnel</strong><span>Name it (e.g., "Auto Quote Funnel") and choose a template or start blank</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Add Steps</strong><span>Step 1: Landing page. Step 2: Thank you / calendar booking page.</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Edit with Drag-and-Drop Builder</strong><span>Add sections, rows, columns. Drag in elements: text, image, button, video, form, calendar widget</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Add Your Form</strong><span>Drop the "Form" element → select the form you built in Module 6</span></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Connect Custom Domain</strong><span>Settings → Domains → Add your domain (e.g., quotes.onepointinsurance.com)</span></div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Publish</strong><span>Hit Publish. Test the full flow as a real visitor before sending traffic.</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🏢 OnePoint — 3 Funnel Blueprints</h4>
+      <ul>
+        <li><strong>Auto Insurance Quote Funnel:</strong> Headline → "Get your free auto quote in 2 minutes" → Form → Calendar to book agent call → Thank you</li>
+        <li><strong>Health Insurance Enrollment Funnel:</strong> Headline → Problem/Solution → Social proof → Health intake form → Calendar → Thank you</li>
+        <li><strong>Life Insurance Landing Page:</strong> Emotional headline → Video or image → "Protect your family" copy → Form → Thank you + next steps</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>🔍 SEO Basics in GHL Websites</h4>
+      <ul>
+        <li>Each page has Meta Title and Meta Description fields — fill these out</li>
+        <li>Add your city/state keywords naturally: "Insurance Agency in Miami, FL"</li>
+        <li>Use GHL's built-in Blog to publish content (helps Google find you)</li>
+        <li>Connect Google Analytics and Search Console via Settings → Integrations</li>
+      </ul>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 7 Deliverable</strong>
+        <p>Live auto insurance funnel with custom domain, connected to the auto quote form, flowing into the CRM pipeline and triggering the new lead workflow.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 8 -->
+  <div id="m8" class="section">
+    <div class="section-header">
+      <div class="section-icon bg3" style="color:var(--phase3)">🚀</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase3);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 3 · Module 8</div>
+        <h3>SaaS Mode</h3>
+        <div class="meta">SaaS Configurator · Plans · Rebilling · Client Onboarding</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>💼 What SaaS Mode Actually Does</h4>
+      <p>SaaS Mode turns your $497/mo GHL subscription into a software business. You create plans, set pricing, and charge clients a monthly recurring fee for access to your branded version of GHL.</p>
+      <ul>
+        <li>Clients sign up and pay you directly (via Stripe)</li>
+        <li>GHL creates their sub-account automatically on payment</li>
+        <li>You mark up SMS, email, and AI usage on top of your plan fee</li>
+        <li>Everything is branded as your company — clients never see "GoHighLevel"</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>⚙️ Setting Up SaaS Mode</h4>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Upgrade to Pro Plan ($497/mo)</strong><span>Required for SaaS Mode. Agency Account → Billing</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Connect Stripe</strong><span>Agency Settings → Payments → Connect Stripe account</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>White-Label Your Brand</strong><span>Agency Settings → White Label → Upload logo, set brand colors, custom domain</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Go to SaaS Configurator</strong><span>Agency → SaaS → Create Plans. Set plan name, price, features included.</span></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Assign a Snapshot to Each Plan</strong><span>When a client subscribes, their sub-account auto-loads with your template</span></div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Set Up Rebilling</strong><span>Enable rebilling for SMS, email, AI. Set your markup (e.g., 20% over your cost)</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>💰 SaaS Pricing Math Example</h4>
+      <table>
+        <thead><tr><th>Your Cost</th><th>What You Charge</th><th>Profit Per Client</th></tr></thead>
+        <tbody>
+          <tr><td>$497/mo (Pro plan)</td><td>$297/mo × 5 clients</td><td>$1,485 – $497 = <strong>$988 margin</strong></td></tr>
+          <tr><td>$497/mo</td><td>$297/mo × 10 clients</td><td>$2,970 – $497 = <strong>$2,473 margin</strong></td></tr>
+          <tr><td>$497/mo</td><td>$497/mo × 10 clients</td><td>$4,970 – $497 = <strong>$4,473 margin</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="color:var(--text-dim);font-size:13px;margin-top:12px">Breakeven point: just 2 clients paying $297/mo. Everything after that is margin.</p>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 8 Deliverable</strong>
+        <p>Working SaaS structure — Stripe connected, at least one plan configured, white-label branding applied, and test client sub-account auto-created.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 9 -->
+  <div id="m9" class="section">
+    <div class="section-header">
+      <div class="section-icon bg3" style="color:var(--phase3)">📦</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase3);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 3 · Module 9</div>
+        <h3>Snapshots</h3>
+        <div class="meta">Export/Import · Reusable Templates · Agency Deployment</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>📦 What Is a Snapshot?</h4>
+      <p>A Snapshot is a complete backup/template of a sub-account. It captures all pipelines, workflows, forms, funnels, email templates, calendars, and tags — and lets you deploy it into any new sub-account instantly.</p>
+      <p>Instead of rebuilding everything from scratch for each new client, you build it once, save as a snapshot, and deploy in seconds.</p>
+    </div>
+
+    <div class="card">
+      <h4>📸 Creating and Using Snapshots</h4>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Build a "master" sub-account</strong><span>Set up all pipelines, workflows, forms, funnels perfectly in one sub-account</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Agency → Snapshots → Create Snapshot</strong><span>Select the sub-account → Choose what to include (all assets or specific ones)</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Name and Save</strong><span>e.g., "OnePoint Insurance Agency Snapshot v1"</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Deploy to New Sub-Account</strong><span>When creating a new sub-account: select snapshot to import → all assets load automatically</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🏢 OnePoint Snapshot Library</h4>
+      <ul>
+        <li><strong>Insurance Agency Snapshot</strong> — All 4 pipelines + core workflows + all forms + calendars</li>
+        <li><strong>Health Insurance Snapshot</strong> — Health-specific pipeline, ACA enrollment workflows, health intake forms</li>
+        <li><strong>Commercial Insurance Snapshot</strong> — Commercial pipeline, risk intake survey, markets shopping workflow</li>
+      </ul>
+      <div class="callout green">
+        <div class="callout-icon">✅</div>
+        <div class="callout-text"><strong>Pro move:</strong> When selling GHL to other insurance agencies as a SaaS client, you deploy your Insurance Agency Snapshot. Their entire system is ready on day one — massive competitive advantage.</div>
+      </div>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 9 Deliverable</strong>
+        <p>OnePoint master snapshot created and successfully deployed to a test sub-account. All assets confirmed transferred correctly.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 10 -->
+  <div id="m10" class="section">
+    <div class="section-header">
+      <div class="section-icon bg3" style="color:var(--phase3)">⭐</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase3);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 3 · Module 10</div>
+        <h3>Reputation Management</h3>
+        <div class="meta">Review Requests · Google Reviews · Reputation Dashboard</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>⭐ The Reputation Dashboard</h4>
+      <p>GHL's Reputation tool centralizes your Google and Facebook review management. You can see all reviews, respond to them, and most importantly — automate review requests after successful client interactions.</p>
+    </div>
+
+    <div class="card">
+      <h4>🤖 Automating Review Requests</h4>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to Reputation → Settings</strong><span>Connect your Google Business Profile</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Create a Review Request Workflow</strong><span>Trigger: Opportunity → Won (policy bound) → Wait 3 days → Send SMS or email with Google review link</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Handle Responses in GHL</strong><span>Reputation → Reviews → Respond to all reviews from one dashboard</span></div></div>
+      </div>
+      <div class="callout blue">
+        <div class="callout-icon">💡</div>
+        <div class="callout-text"><strong>OnePoint SMS Template:</strong> "Hi {{contact.first_name}}, thank you for trusting OnePoint with your insurance! Would you mind leaving us a quick Google review? It takes 60 seconds: [link]. We appreciate you! 🙏"</div>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-text"><strong>If 1-2 star review detected:</strong> Set up an If/Else — if rating is low, DON'T send to Google. Instead, notify the manager to call the client and resolve before it goes public.</div>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 10 Deliverable</strong>
+        <p>Automated review request workflow running. Google Business Profile connected. All current reviews visible in the GHL reputation dashboard.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 11 -->
+  <div id="m11" class="section">
+    <div class="section-header">
+      <div class="section-icon bg3" style="color:var(--phase3)">🎓</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase3);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 3 · Module 11</div>
+        <h3>Memberships & Courses</h3>
+        <div class="meta">Course Builder · Membership Areas · Client Portals</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🎓 What the Membership/Course Feature Does</h4>
+      <p>GHL's Membership module lets you build private portals — video courses, onboarding flows, training areas — that clients or employees log into. It's essentially a Kajabi/Teachable competitor built right into GHL.</p>
+    </div>
+
+    <div class="card">
+      <h4>🏢 OnePoint Use Cases</h4>
+      <ul>
+        <li><strong>Agent Training Portal</strong> — Onboard new agents with video lessons on products, scripts, compliance</li>
+        <li><strong>Client Education Portal</strong> — Help new policyholders understand their coverage (reduces service calls)</li>
+        <li><strong>Insurance 101 Free Course</strong> — Lead magnet: offer free "Understanding Your Insurance" mini-course to capture emails</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>⚙️ Building a Course</h4>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Sites → Memberships → Products</strong><span>Click + New Product</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Add Categories and Posts</strong><span>Categories = course sections. Posts = individual lessons (video + text + quiz)</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Upload Videos</strong><span>Upload directly to GHL or embed from YouTube/Vimeo</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Set Access Rules</strong><span>Free, paid (via GHL payments), or workflow-triggered (grant access when tag added)</span></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Customize the Portal</strong><span>Brand with logo, colors, welcome message</span></div></div>
+      </div>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 11 Deliverable</strong>
+        <p>Functional membership area with at least one course (agent training or client education) built and tested.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 12 -->
+  <div id="m12" class="section">
+    <div class="section-header">
+      <div class="section-icon bg4" style="color:var(--phase4)">🤖</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase4);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 4 · Module 12</div>
+        <h3>AI Tools & Conversation AI</h3>
+        <div class="meta">Conversation AI · Voice AI · Chat Widgets · AI Agents · Workflow AI</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🧠 GHL's AI Stack (2025–2026)</h4>
+      <table>
+        <thead><tr><th>Tool</th><th>What It Does</th><th>Best For</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Conversation AI</strong></td><td>Handles chat/SMS/DM conversations automatically</td><td>Lead qualification, booking, FAQ responses</td></tr>
+          <tr><td><strong>Voice AI</strong></td><td>AI agent that handles phone calls 24/7</td><td>Missed calls, inbound inquiry handling, booking</td></tr>
+          <tr><td><strong>Workflow AI</strong></td><td>AI actions inside workflows (generate text, classify)</td><td>Dynamic personalization in automations</td></tr>
+          <tr><td><strong>Content AI</strong></td><td>AI copywriting for emails, SMS, social</td><td>Fast template creation</td></tr>
+          <tr><td><strong>Agent Studio</strong></td><td>Custom trained AI agents for complex tasks</td><td>Brand-specific FAQ, multi-department routing</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h4>💬 Setting Up Conversation AI</h4>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Sub-Account → Conversation AI</strong><span>Click + Create Bot</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Choose a Template</strong><span>Select: Appointment Booking, General Support, Lead Qualification, etc.</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Set Personality and Intent</strong><span>Personality = tone (professional/friendly). Intent = objective (book appointments, answer FAQs)</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Train the Bot</strong><span>Add FAQ Q&As. Upload your website URL for web crawling. Add OnePoint-specific knowledge.</span></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Configure Appointment Booking</strong><span>Select which calendar the bot should book on. Enable "Pause after booking".</span></div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Assign to Channels</strong><span>Enable for: SMS, Web Chat, Facebook Messenger, Instagram DM</span></div></div>
+        <div class="step"><div class="step-num">7</div><div class="step-content"><strong>Test in Bot Trial Tab</strong><span>Chat with the bot yourself before going live. Tune weak responses.</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>📞 Voice AI — Never Miss a Call Again</h4>
+      <p>Voice AI picks up phone calls automatically, carries on a natural conversation, and books appointments on your calendar — all without a human.</p>
+      <ul>
+        <li>Works 24/7 including nights and weekends</li>
+        <li>Can handle multiple calls simultaneously</li>
+        <li>Transcribes call + creates contact record + books appointment automatically</li>
+        <li>Supports multiple calendars — routes caller to right appointment type based on what they say</li>
+      </ul>
+      <div class="callout green">
+        <div class="callout-icon">✅</div>
+        <div class="callout-text"><strong>OnePoint Voice AI use case:</strong> Someone calls after hours asking about auto insurance → Voice AI asks 3 qualifying questions → Books them for a quote call next morning → Sends confirmation SMS → Agent wakes up with a booked appointment.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🏢 OnePoint — 3 AI Systems to Build</h4>
+      <ul>
+        <li><strong>Quote Qualification AI (Conversation AI):</strong> Handles web chat + SMS → asks 4–5 intake questions → writes answers to contact fields → books quote call → notifies agent</li>
+        <li><strong>Customer Support AI (Conversation AI):</strong> Handles common questions ("What are your hours?", "How do I file a claim?", "Who do I call for a policy change?") from FAQ training</li>
+        <li><strong>Missed Call AI (Voice AI):</strong> Automatically calls back any missed call within 30 seconds → captures name + reason for calling + books follow-up</li>
+      </ul>
+    </div>
+
+    <div class="callout red">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-text"><strong>Pro Tip:</strong> Always set a human escalation rule. If the bot gets asked something outside its training, or if the contact says "speak to a human," it should immediately hand off to a live agent and stop responding.</div>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 12 Deliverable</strong>
+        <p>AI-powered system with Conversation AI bot live on web chat + SMS, Voice AI handling missed calls, all booking to correct OnePoint calendars.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 13 -->
+  <div id="m13" class="section">
+    <div class="section-header">
+      <div class="section-icon bg4" style="color:var(--phase4)">📞</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase4);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 4 · Module 13</div>
+        <h3>Twilio Integration</h3>
+        <div class="meta">Phone Systems · SMS Setup · Call Routing · IVR</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>📱 Why Twilio?</h4>
+      <p>Twilio is the phone infrastructure powering GHL's SMS and calling. You either use <strong>LC Phone</strong> (GHL's managed Twilio — simpler) or <strong>Your Own Twilio Account</strong> (more control, direct billing).</p>
+      <table>
+        <thead><tr><th>Option</th><th>Best For</th><th>Billing</th></tr></thead>
+        <tbody>
+          <tr><td><strong>LC Phone (GHL Managed)</strong></td><td>Most users — simpler setup</td><td>GHL bills you directly</td></tr>
+          <tr><td><strong>Own Twilio Account</strong></td><td>Agencies needing full control</td><td>Twilio bills you directly</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h4>⚙️ Phone Setup</h4>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Sub-Account → Settings → Phone Numbers</strong><span>Purchase a new local number in your area code</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Register for A2P 10DLC</strong><span>Required by carriers for business SMS. Register your brand + campaign. Takes 1–5 business days to approve.</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Set Call Forwarding</strong><span>Configure which number(s) to ring when your GHL number is called</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>IVR (Phone Tree)</strong><span>Optional: "Press 1 for Auto, Press 2 for Health, Press 3 for Life" — routes to different agents</span></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Enable Call Recording</strong><span>Settings → Enable recording for compliance and training review</span></div></div>
+      </div>
+      <div class="callout gold">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-text"><strong>A2P Registration is mandatory.</strong> Without it, your SMS messages will be filtered or blocked by carriers. Do this first before sending any bulk SMS.</div>
+      </div>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 13 Deliverable</strong>
+        <p>Phone number purchased, A2P registered, call forwarding configured, and test call/SMS confirmed working end-to-end.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 14 -->
+  <div id="m14" class="section">
+    <div class="section-header">
+      <div class="section-icon bg4" style="color:var(--phase4)">📧</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase4);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 4 · Module 14</div>
+        <h3>Email Infrastructure</h3>
+        <div class="meta">Mailgun · LC Email · Domains · SMTP · Deliverability</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>📧 Email Sending Options</h4>
+      <table>
+        <thead><tr><th>Option</th><th>What It Is</th><th>Best For</th></tr></thead>
+        <tbody>
+          <tr><td><strong>LC Email (GHL Managed)</strong></td><td>GHL's built-in email system. No extra setup.</td><td>Getting started fast</td></tr>
+          <tr><td><strong>Mailgun</strong></td><td>Professional transactional email service</td><td>Higher volume, better deliverability control</td></tr>
+          <tr><td><strong>SMTP</strong></td><td>Connect any email provider (Gmail, Outlook, etc.)</td><td>Using existing business email</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h4>🔧 Sending Domain Setup (Mailgun)</h4>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Create Mailgun Account</strong><span>mailgun.com → Free tier available for up to 5,000 emails/month</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Add Your Domain</strong><span>e.g., mail.onepointinsurance.com — Mailgun gives you DNS records to add</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Add DNS Records</strong><span>SPF, DKIM, and DMARC records in your domain DNS (GoDaddy, Cloudflare, etc.)</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Connect to GHL</strong><span>Sub-Account → Settings → Email Services → Add Mailgun credentials</span></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Warm Up the Domain</strong><span>Send small batches first (20/day → 50/day → 100/day over 2 weeks). Builds sender reputation.</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>📊 Deliverability Tips</h4>
+      <ul>
+        <li>Always use a subdomain for sending (not your root domain) to protect your main email reputation</li>
+        <li>Clean your list regularly — remove bounces and unsubscribes immediately</li>
+        <li>Keep open rates above 20% — if lower, you have a list quality problem</li>
+        <li>Avoid spam words: "FREE!!!", "Act Now", "Limited time!!!" — these trigger filters</li>
+        <li>Personalize subject lines with first name — significantly increases open rates</li>
+      </ul>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 14 Deliverable</strong>
+        <p>Branded sending domain configured (mail.onepointinsurance.com), DNS records verified, test email sent and landed in inbox (not spam).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 15 -->
+  <div id="m15" class="section">
+    <div class="section-header">
+      <div class="section-icon bg4" style="color:var(--phase4)">🔗</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase4);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 4 · Module 15</div>
+        <h3>Zapier & API Integrations</h3>
+        <div class="meta">Webhooks · Zapier · Make.com · External App Connections</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🔗 The Integration Ecosystem</h4>
+      <table>
+        <thead><tr><th>Tool</th><th>What It Does</th><th>When to Use</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Webhooks (GHL Native)</strong></td><td>Send/receive data to/from any URL on events</td><td>Custom integrations, connecting your own apps</td></tr>
+          <tr><td><strong>Zapier</strong></td><td>No-code connector to 5,000+ apps</td><td>Quick connections to popular apps (Google Sheets, Slack, etc.)</td></tr>
+          <tr><td><strong>Make.com (Integromat)</strong></td><td>More powerful than Zapier, visual flows</td><td>Complex multi-step automations across tools</td></tr>
+          <tr><td><strong>GHL API</strong></td><td>Direct programmatic access to GHL data</td><td>Custom development, advanced integrations</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h4>⚡ Zapier Quick Start</h4>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Create Zapier Account</strong><span>zapier.com → Connect your GHL account in Zapier</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Create a Zap</strong><span>"When [Trigger in App A] → Do [Action in App B]"</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Example: Google Sheets → GHL</strong><span>New row in Google Sheet → Create contact in GHL → Tag "imported"</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Example: GHL → Slack</strong><span>New opportunity Won in GHL → Post to #wins Slack channel with deal details</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🏢 OnePoint Practical Integrations</h4>
+      <ul>
+        <li><strong>Quote form submission → Google Sheets log</strong> (backup data in spreadsheet)</li>
+        <li><strong>Facebook Lead Ads → GHL contact</strong> (via Zapier — instant import of FB leads)</li>
+        <li><strong>Policy bound in GHL → Email notification to underwriter</strong> (via Webhook)</li>
+        <li><strong>Renewal date approaching → Calendar event for agent</strong> (via Make.com)</li>
+      </ul>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 15 Deliverable</strong>
+        <p>At least 2 working integrations — e.g., Facebook Lead Ads → GHL contacts, and GHL Won opportunity → Slack notification.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 16 -->
+  <div id="m16" class="section">
+    <div class="section-header">
+      <div class="section-icon bg5" style="color:var(--phase5)">📊</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase5);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 5 · Module 16</div>
+        <h3>Advanced Reporting & Analytics</h3>
+        <div class="meta">Attribution · Pipeline Reporting · Conversion Tracking · Dashboards</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>📊 GHL Reporting Locations</h4>
+      <ul>
+        <li><strong>Reporting → Appointments</strong> — Booked, confirmed, cancelled, no-show rates by calendar and agent</li>
+        <li><strong>Reporting → Calls</strong> — Call volume, duration, answered/missed by agent</li>
+        <li><strong>Reporting → Conversations</strong> — Message volume, response times</li>
+        <li><strong>Opportunities → Pipeline View</strong> — Revenue by stage, average time in stage, won/lost rates</li>
+        <li><strong>Dashboard (Custom)</strong> — Build your own KPI cards with widgets</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>📈 Building a Custom Dashboard</h4>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to Dashboard → Edit Mode</strong><span>Click "Add Widget" to build your view</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Add Pipeline Value Widgets</strong><span>Total open pipeline value, won deals this month, lost deals</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Add Activity Widgets</strong><span>Calls made, SMS sent, appointments booked this week</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Filter by Date Range and Agent</strong><span>View performance by individual agent or the whole team</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🏢 OnePoint KPIs to Track</h4>
+      <ul>
+        <li>New leads per week per channel (FB, website, referral, walk-in)</li>
+        <li>Quote-to-appointment conversion rate</li>
+        <li>Appointment-to-policy conversion rate</li>
+        <li>Average policies per agent per month</li>
+        <li>Renewal retention rate (% of expiring policies re-bound)</li>
+        <li>Cross-sell rate (% of auto clients who also have life/health)</li>
+        <li>Revenue pipeline value by insurance line</li>
+      </ul>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 16 Deliverable</strong>
+        <p>Custom executive dashboard built showing all OnePoint KPIs. Agent performance view configured. Pipeline report running weekly.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 17 -->
+  <div id="m17" class="section">
+    <div class="section-header">
+      <div class="section-icon bg5" style="color:var(--phase5)">🛡️</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase5);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 5 · Module 17</div>
+        <h3>Insurance-Specific CRM Optimization</h3>
+        <div class="meta">Policy Lifecycle · Renewals · Cross-selling · Claims Follow-Up</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🔄 The Full Policy Lifecycle in GHL</h4>
+      <div class="code-block">Lead Captured → Quote Requested → Quote Sent → Application → 
+  Underwriting → Policy Issued → Active Client → 
+  Renewal Due (60 days out) → Renewal Review → Re-Bound
+                                               ↘ Lost (shopped away)
+                                               ↘ Cancelled / Lapsed</div>
+      <p>Map each stage to a pipeline stage. Each transition triggers automated follow-ups.</p>
+    </div>
+
+    <div class="card">
+      <h4>⏰ Renewal Automation Blueprint</h4>
+      <ul>
+        <li><strong>Day -60:</strong> Email "Your policy renews in 60 days. Want to review your coverage?"</li>
+        <li><strong>Day -45:</strong> SMS "Have you had any life changes? Marriage, new car, new home? Let's make sure you're covered."</li>
+        <li><strong>Day -30:</strong> Book renewal review appointment via calendar link</li>
+        <li><strong>Day -15:</strong> Email with renewal quote attached</li>
+        <li><strong>Day -7:</strong> Agent task: "Call to confirm renewal payment"</li>
+        <li><strong>Day -3:</strong> Final SMS reminder</li>
+        <li><strong>Day 0:</strong> If renewed: tag "renewed-2025" and start next year's cycle. If not: enter win-back sequence.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>💼 Cross-Selling Automation</h4>
+      <table>
+        <thead><tr><th>Trigger</th><th>Cross-Sell Opportunity</th><th>Timing</th></tr></thead>
+        <tbody>
+          <tr><td>Auto policy bound</td><td>Homeowners or Renters insurance</td><td>30 days after bind</td></tr>
+          <tr><td>Auto policy bound</td><td>Life insurance</td><td>60 days after bind</td></tr>
+          <tr><td>Health enrollment</td><td>Life / Disability insurance</td><td>45 days after enrollment</td></tr>
+          <tr><td>Homeowners bound</td><td>Umbrella policy</td><td>30 days after bind</td></tr>
+          <tr><td>Commercial GL bound</td><td>Workers Comp, E&O, Cyber</td><td>Immediate (at bind meeting)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h4>📋 Claims Follow-Up Workflow</h4>
+      <ul>
+        <li>Trigger: Tag Added "claim-filed"</li>
+        <li>Day 0: Email "We received notice of your claim. Here's what to expect..."</li>
+        <li>Day 3: SMS check-in "How is your claim going? Any questions?"</li>
+        <li>Day 7: Task for agent to call and check status</li>
+        <li>Day 14: Email "Has your claim been resolved? Let us know if you need help."</li>
+        <li>After resolution: Remove "claim-filed" tag. Send survey. Add "claim-resolved" tag for data tracking.</li>
+      </ul>
+      <div class="callout green">
+        <div class="callout-icon">✅</div>
+        <div class="callout-text"><strong>Why this matters:</strong> Clients who feel supported during claims have dramatically higher renewal rates and referral rates. This workflow costs you almost nothing and builds massive loyalty.</div>
+      </div>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 17 Deliverable</strong>
+        <p>Full insurance CRM optimized — renewal lifecycle automation, cross-sell sequences, and claims follow-up workflow all running and tested.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 18 -->
+  <div id="m18" class="section">
+    <div class="section-header">
+      <div class="section-icon bg5" style="color:var(--phase5)">🏢</div>
+      <div>
+        <div style="font-size:12px;color:var(--phase5);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 5 · Module 18</div>
+        <h3>White Label Agency Operations</h3>
+        <div class="meta">Client Onboarding · SOPs · Team Permissions · Fulfillment Systems</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🎨 White-Label Checklist</h4>
+      <ul>
+        <li>✅ Custom domain for client login (app.youragency.com)</li>
+        <li>✅ Your logo uploaded in Agency Settings → White Label</li>
+        <li>✅ Brand colors set (replace GHL blue with your brand colors)</li>
+        <li>✅ Email notifications sent from your domain (not @gohighlevel.com)</li>
+        <li>✅ Custom help documentation or onboarding videos</li>
+        <li>✅ Remove GHL branding from mobile app (Pro plan option)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>🚀 Client Onboarding SOP</h4>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Client Signs Up and Pays</strong><span>Stripe processes payment → GHL auto-creates sub-account → snapshot loads automatically</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Welcome Email Triggered</strong><span>Workflow sends: login credentials, onboarding video link, support contact</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Onboarding Call</strong><span>30-min Zoom: review snapshot, customize to their business, walk through the key features</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Domain & Phone Setup</strong><span>Help client connect their domain, purchase their phone number, set up email sending</span></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>First Month Check-In</strong><span>Automated 30-day email: "How is everything going? Here's a tip of the week..."</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>👥 Team Permission Best Practices</h4>
+      <ul>
+        <li>Give agents Sub-account User access (not Admin) to protect settings</li>
+        <li>Only Agency Admins should access billing and SaaS configurator</li>
+        <li>Use Account User roles for account managers who manage specific clients</li>
+        <li>Document who has access to what in a simple spreadsheet — review quarterly</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>📚 Essential SOPs to Document</h4>
+      <ul>
+        <li>New lead handling protocol (response time SLA, assignment rules)</li>
+        <li>How to move opportunities through pipeline stages</li>
+        <li>How to update contact records after calls</li>
+        <li>How to request documents from clients</li>
+        <li>Escalation procedures for unhappy clients or complaints</li>
+        <li>End-of-day reporting (what to log, where)</li>
+      </ul>
+    </div>
+
+    <div class="deliverable">
+      <div class="icon">✅</div>
+      <div>
+        <strong>Module 18 Deliverable</strong>
+        <p>White-label branding complete. Client onboarding workflow automated. Core SOPs documented. Agency operating framework ready for scale.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  document.getElementById('main').scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
